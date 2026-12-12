@@ -11,7 +11,11 @@
     <div class="col">
         <div class="card h-100 bg-warning-subtle">
 
-            <div class="card-body text-start" style="white-space: pre-wrap;">{{ note["content"] }}</div>
+
+            <form action="/edit/{{ note['id'] }}" method="post" class="p-3 pb-2">
+                <textarea class="form-control mb-2" name="content" rows="4" required>{{ note["content"] }}</textarea>
+                <button class="btn btn-sm btn-outline-secondary" type="submit">Save</button>
+            </form>
 
             <div class="px-3 pb-2 text-start small" style="white-space: pre-wrap;" id="summary-{{ note['id'] }}"></div>
 

@@ -1,5 +1,5 @@
 import os
-from flask import Flask, request, redirect, render_template,session
+from flask import Flask, flash, request, redirect, render_template,session
 from flask_session import Session
 from login import apology, login_req
 import sqlite3
@@ -152,6 +152,25 @@ def summarize(note_id):
     except Exception as e:
         print("AI error:", e)  # shows the real reason in your terminal
         return {"error": "AI is unavailable right now. Try again in a bit."}, 500
+
+
+@app.route("/edit/<int:note_id>", methods=['POST'])
+@login_req
+def edit(note_id):
+    content = request.form.get("content", "").strip()
+    if not content:
+        flash("A note can't be empty.")
+        return redirect("/newnotes")
+
+    conn = get_db()
+    try:
+        conn.execute("UPDATE notes SET content = ? WHERE id = ? AND user_id = ?",
+                     [content, note_id, session["user_id"]])
+        conn.commit()
+    finally:
+        conn.close()
+
+    return redirect("/newnotes")
 
 
 
