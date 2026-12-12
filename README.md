@@ -1,6 +1,6 @@
 
 # MindNest
-#### Video Demo:  <URL HERE>
+#### Video Demo:  https://youtu.be/Yvd7Xv7B3cE
 #### Description:
 MindNest is a web app for writing and revising study notes. It is built with
 Python, Flask, SQLite, HTML, CSS (Bootstrap) and JavaScript.
@@ -11,9 +11,9 @@ that uses Google's Gemini API to turn it into a few short bullet points, so
 revising before exams is quicker.
 
 #### Features
-* Lets User add and delete notes
-* Lets User to edit already saved notes
-* Summarize notes option
+* Add and delete notes
+* Edit already saved notes
+* Summarize notes with AI option
 * Account creation for people
 
 #### Setup & Installation
@@ -70,11 +70,11 @@ Each user can only see, summarise and delete their own notes.
 - app.py: The main Flask application. It configures server-side sessions,
   provides a `get_db()` helper that opens `users.db`, and defines every route:
   `/register` and `/login` (which check and hash passwords), `/logout`,
-  `/notes` (adds and lists the logged-in user's notes), `/delete/<id>`, and
+  `/notes` (adds and lists the logged-in user's notes), `/delete/<id>`, and `/edit/<id>` and
   `/summarise/<id>`, which sends a note to the Gemini API and returns the
   summary as JSON. Every query on the notes table also checks `user_id`, so users
   can only reach their own notes.
-- login.py: It includes the @login_required is a gatekeeper decorator that blocks logged-out users from accessing a specific route, redirecting them to a login page instead. Also includes the apology message generator function
+- login.py: It includes the @login_req decorator that blocks logged-out users from accessing a specific route, redirecting them to a login page instead. Also includes the apology message generator function
 - schema.sql: Sqlite commands to make the tables used in the site to store data (users and notes table) 
 - requirements.txt: required dependencies of python. Can be installed using pip install -r requirements.txt
 - templates/layout.html: Main layout reference for all the other templates
@@ -106,7 +106,7 @@ API is also a feature of the app itself.
 
 1. **Notes feature.** I asked how to add notes for each user. Claude gave me an
    SQL table, a `/notes` route and a template. I changed it to use my own
-   `get_db()` and `login_req`, and fixed typos in my redirects that broke it.
+   `get_db()` and `@login_req`, and fixed typos in my redirects that broke it.
 2. **Design and review.** Claude reviewed my `app.py` and found bugs, such as
    the wrong exception for duplicate usernames and a broken script in
    `layout.html`, which I fixed. 
