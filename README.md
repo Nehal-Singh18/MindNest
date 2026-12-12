@@ -12,7 +12,9 @@ revising before exams is quicker.
 
 #### Features
 * Lets User add and delete notes
+* Lets User to edit already saved notes
 * Summarize notes option
+* Account creation for people
 
 #### Setup & Installation
 
@@ -56,7 +58,7 @@ revising before exams is quicker.
    This needs `GEMINI_API_KEY` to be set (see Setup). Without it, the button
    shows a message that AI is off, and the rest of the app still works.
 
-5.**Edit a note.**
+5. **Edit a note.** Click on the *text box* to edit the saved notes, and click save in order to save new content
 
 6. **Delete a note.** Click *Delete* on a card to remove it permanently.
 
