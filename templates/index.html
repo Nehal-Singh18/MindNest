@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+
+{% block main %}
+
+        <div class="container">
+            <div class="card w-75 mb-3">
+                <!-- <h5 class="card-header">Featured</h5> -->
+                <div class="card-body">
+                    <h5 class="card-title text-start">Make New Notes</h5>
+                    <p class="card-text text-start">Add new notes, new subjects or topics to study for.</p>
+                    <a href="{{ url_for('newnotes') }}#new-note" class="btn btn-primary">Go </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="card w-75 mb-3">
+                <!-- <h5 class="card-header">Featured</h5> -->
+                <div class="card-body">
+                    <h5 class="card-title text-start">Open Old Notes</h5>
+                    <p class="card-text text-start">Continue writing and adding to your previuosly made notes.</p>
+                    <a href="{{ url_for('newnotes') }}#new-note" class="btn btn-primary">Go </a>
+                </div>
+            </div>
+        </div>
+
+        
+
+{% endblock %}

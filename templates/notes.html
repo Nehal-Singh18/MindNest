@@ -1,0 +1,59 @@
+{% extends "layout.html" %}
+
+{% block main %}
+<form action="/newnotes" method="post" class="mb-4">
+    <textarea class="form-control mb-3" name="content" rows="4" placeholder="Write something..." required></textarea>
+    <button class="btn btn-primary" type="submit">Add Note</button>
+</form>
+
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    {% for note in notes %}
+    <div class="col">
+        <div class="card h-100 bg-warning-subtle">
+
+            <div class="card-body text-start" style="white-space: pre-wrap;">{{ note["content"] }}</div>
+
+            <div class="px-3 pb-2 text-start small" style="white-space: pre-wrap;" id="summary-{{ note['id'] }}"></div>
+
+            <div class="px-2 pb-1 text-end">
+                <button class="btn btn-sm btn-outline-primary summarise-btn" data-id="{{ note['id'] }}" type="button">✨ Summarise</button>
+            </div>
+            <form action="/delete/{{ note['id'] }}" method="post" class="p-2 text-end">
+                <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+            </form>
+        </div>
+    </div>
+
+
+    {% else %}
+    <p class="w-100">No notes yet. Add your first one!</p>
+    {% endfor %}
+</div>
+
+
+
+<script>
+document.querySelectorAll(".summarise-btn").forEach(btn => {
+    btn.addEventListener("click", async () => {
+        const out = document.getElementById("summary-" + btn.dataset.id);
+        btn.disabled = true;
+        out.textContent = "Thinking...";
+        try {
+            const res = await fetch("/summarise/" + btn.dataset.id, { method: "POST" });
+            const text = await res.text();
+            let data;
+            try {
+                data = JSON.parse(text);
+            } catch {
+                data = { error: "Server error (" + res.status + "). Check the terminal." };
+            }
+            out.textContent = data.summary || data.error;
+        } catch {
+            out.textContent = "Could not reach the server.";
+        }
+        btn.disabled = false;
+    });
+});
+</script>
+
+{% endblock %}

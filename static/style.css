@@ -1,0 +1,27 @@
+@import url('https://fonts.googleapis.com/css2?family=Playwrite+VN:wght@100..400&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+body{
+    background: #EEAECA;
+    background: radial-gradient(circle, rgba(238, 174, 202, 1) 0%, rgba(195, 176, 247, 1) 52%, rgba(237, 235, 242, 1) 100%);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    font-family: "Poppins", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.sticky {
+    width: 140px;
+    padding: 2rem 1rem;
+    box-shadow: 4px 6px 12px rgba(0, 0, 0, 0.15);
+    transform: rotate(-4deg);
+    transition: transform 0.2s;
+}
+
+.sticky:nth-child(2) {
+    transform: rotate(3deg);
+}
+
+.sticky:hover {
+    transform: rotate(0) scale(1.08);
+}
